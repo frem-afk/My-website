@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+<meta name="author" content="Ruttanaporn Nuangla" />
+
+
+<title>Assignment 1: Global Coffee Production and Imports</title>
+
+<script src="site_libs/header-attrs-2.30/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/flatly.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/jqueryui-1.13.2/jquery-ui.min.js"></script>
+<link href="site_libs/tocify-1.9.1/jquery.tocify.css" rel="stylesheet" />
+<script src="site_libs/tocify-1.9.1/jquery.tocify.js"></script>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<link href="site_libs/highlightjs-9.12.0/default.css" rel="stylesheet" />
+<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+
+<link rel="stylesheet" href="styles.css" type="text/css" />
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+<style type="text/css">
+
+#TOC {
+  margin: 25px 0px 20px 0px;
+}
+@media (max-width: 768px) {
+#TOC {
+  position: relative;
+  width: 100%;
+}
+}
+
+@media print {
+.toc-content {
+  /* see https://github.com/w3c/csswg-drafts/issues/4434 */
+  float: right;
+}
+}
+
+.toc-content {
+  padding-left: 30px;
+  padding-right: 40px;
+}
+
+div.main-container {
+  max-width: 1200px;
+}
+
+div.tocify {
+  width: 20%;
+  max-width: 260px;
+  max-height: 85%;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  div.tocify {
+    width: 25%;
+  }
+}
+
+@media (max-width: 767px) {
+  div.tocify {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.tocify ul, .tocify li {
+  line-height: 20px;
+}
+
+.tocify-subheader .tocify-item {
+  font-size: 0.90em;
+}
+
+.tocify .list-group-item {
+  border-radius: 0px;
+}
+
+
+</style>
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+<!-- setup 3col/9col grid for toc_float and main content  -->
+<div class="row">
+<div class="col-xs-12 col-sm-4 col-md-3">
+<div id="TOC" class="tocify">
+</div>
+</div>
+
+<div class="toc-content col-xs-12 col-sm-8 col-md-9">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">About</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">About</a>
+</li>
+<li>
+  <a href="analyses.html">Analyses</a>
+</li>
+<li>
+  <a href="contact.html">Contact</a>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Assignment 1: Global Coffee Production and
+Imports</h1>
+<h4 class="author">Ruttanaporn Nuangla</h4>
+
+</div>
+
+
+<div id="overview" class="section level1">
+<h1>Overview</h1>
+<p>Coffee is one of the most traded agricultural commodities in the
+world, linking tropical producers with consumers in developed economies.
+This analysis explores global coffee <strong>production, imports, and
+trade patterns</strong> using spatial data. The main goal is to identify
+which countries dominate coffee production, which countries rely heavily
+on imports, and how spatial patterns of supply and demand differ
+globally. <br>By integrating FAO-style coffee statistics with world
+boundary data, I create thematic maps and summary charts to visualize
+these global relationships. This workflow demonstrates practical GIS
+skills such as <strong>data joining, cleaning, mapping, and statistical
+summarization in R.</strong></p>
+</div>
+<div id="data-methods" class="section level1">
+<h1>Data &amp; methods</h1>
+<p>The analysis uses two main data sources: <br><strong>1. World
+boundary data</strong> from the rnaturalearth package (polygon
+shapefiles representing country borders). <br><strong>2. Coffee
+data</strong> (CSV files) containing production and import volumes (in
+tons) by country for the year 2023.</p>
+</div>
+<div id="analytical-process" class="section level1">
+<h1>Analytical process</h1>
+<ul>
+<li>Load and inspect both datasets. <br>- Clean mismatched country names
+to ensure correct spatial joins. <br>- Join attribute tables using a
+common key ( <code>Area</code> / <code>name_long</code>). <br>- Create
+choropleth maps of production and imports using <code>tmap</code>. <br>-
+Summarize global totals and visualize top producers and importers using
+<code>ggplot2</code>.</li>
+</ul>
+<pre class="r"><code>#Load world boundaries
+world &lt;- ne_countries(scale = &quot;small&quot;, returnclass = &quot;sf&quot;)
+
+#Load coffee production data
+coffee_data &lt;- read_csv(&quot;C:/Users/frem/Desktop/Coffee data/Production.csv&quot;)
+
+#Preview and inspect
+head(coffee_data)</code></pre>
+<pre><code>## # A tibble: 6 × 15
+##   `Domain Code` Domain            `Area Code (M49)` Area  `Element Code` Element
+##   &lt;chr&gt;         &lt;chr&gt;                         &lt;dbl&gt; &lt;chr&gt;          &lt;dbl&gt; &lt;chr&gt;  
+## 1 QCL           Crops and livest…                76 Braz…           5510 Produc…
+## 2 QCL           Crops and livest…               704 Viet…           5510 Produc…
+## 3 QCL           Crops and livest…               360 Indo…           5510 Produc…
+## 4 QCL           Crops and livest…               170 Colo…           5510 Produc…
+## 5 QCL           Crops and livest…               231 Ethi…           5510 Produc…
+## 6 QCL           Crops and livest…               340 Hond…           5510 Produc…
+## # ℹ 9 more variables: `Item Code (CPC)` &lt;dbl&gt;, Item &lt;chr&gt;, `Year Code` &lt;dbl&gt;,
+## #   Year &lt;dbl&gt;, Unit &lt;chr&gt;, Value &lt;dbl&gt;, Flag &lt;chr&gt;, `Flag Description` &lt;chr&gt;,
+## #   Note &lt;chr&gt;</code></pre>
+<pre class="r"><code>names(coffee_data)</code></pre>
+<pre><code>##  [1] &quot;Domain Code&quot;      &quot;Domain&quot;           &quot;Area Code (M49)&quot;  &quot;Area&quot;            
+##  [5] &quot;Element Code&quot;     &quot;Element&quot;          &quot;Item Code (CPC)&quot;  &quot;Item&quot;            
+##  [9] &quot;Year Code&quot;        &quot;Year&quot;             &quot;Unit&quot;             &quot;Value&quot;           
+## [13] &quot;Flag&quot;             &quot;Flag Description&quot; &quot;Note&quot;</code></pre>
+<pre class="r"><code>summary(coffee_data)</code></pre>
+<pre><code>##  Domain Code           Domain          Area Code (M49)     Area          
+##  Length:87          Length:87          Min.   : 24.0   Length:87         
+##  Class :character   Class :character   1st Qu.:195.0   Class :character  
+##  Mode  :character   Mode  :character   Median :396.0   Mode  :character  
+##                                        Mean   :425.9                     
+##                                        3rd Qu.:629.0                     
+##                                        Max.   :894.0                     
+##                                        NA&#39;s   :5                         
+##   Element Code    Element          Item Code (CPC)     Item          
+##  Min.   :5510   Length:87          Min.   :1610    Length:87         
+##  1st Qu.:5510   Class :character   1st Qu.:1610    Class :character  
+##  Median :5510   Mode  :character   Median :1610    Mode  :character  
+##  Mean   :5510                      Mean   :1610                      
+##  3rd Qu.:5510                      3rd Qu.:1610                      
+##  Max.   :5510                      Max.   :1610                      
+##  NA&#39;s   :5                         NA&#39;s   :5                         
+##    Year Code         Year          Unit               Value          
+##  Min.   :2023   Min.   :2023   Length:87          Min.   :      0.4  
+##  1st Qu.:2023   1st Qu.:2023   Class :character   1st Qu.:    509.8  
+##  Median :2023   Median :2023   Mode  :character   Median :   8786.7  
+##  Mean   :2023   Mean   :2023                      Mean   : 141433.4  
+##  3rd Qu.:2023   3rd Qu.:2023                      3rd Qu.:  62566.9  
+##  Max.   :2023   Max.   :2023                      Max.   :3405267.0  
+##  NA&#39;s   :5      NA&#39;s   :5                         NA&#39;s   :8          
+##      Flag           Flag Description       Note          
+##  Length:87          Length:87          Length:87         
+##  Class :character   Class :character   Class :character  
+##  Mode  :character   Mode  :character   Mode  :character  
+##                                                          
+##                                                          
+##                                                          
+## </code></pre>
+</div>
+<div id="data-cleaning-and-joining" class="section level1">
+<h1>Data Cleaning and Joining</h1>
+<p>Before combining spatial and attribute data, I checked for naming
+inconsistencies between datasets. Country names often differ between
+spatial layers (e.g., “United States” vs. “United States of America”),
+so matching them ensures proper joins and accurate mapping results.</p>
+<p>Below, I manually corrected mismatches using
+<code>dplyr::recode()</code> — a crucial step for reproducibility and
+data integrity.</p>
+<pre class="r"><code>#Fix country name mismatches
+coffee_data$Area &lt;- dplyr::recode(
+coffee_data$Area,
+&quot;Bolivia (Plurinational State of)&quot;= &quot;Bolivia&quot;,
+&quot;Congo&quot; = &quot;Republic of the Congo&quot;,
+&quot;Dominica&quot; = &quot;Dominican Republic&quot;,
+&quot;French Polynesia&quot; = &quot;French Southern and Antarctic Lands&quot;,
+&quot;Lao People&#39;s Democratic Republic&quot; = &quot;Lao PDR&quot;,
+&quot;United Republic of Tanzania&quot;= &quot;Tanzania&quot;,
+&quot;United States of America&quot; = &quot;United States&quot;,
+&quot;Venezuela (Bolivarian Republic of)&quot; = &quot;Venezuela&quot;,
+&quot;Viet Nam&quot; = &quot;Vietnam&quot;,
+&quot;Iran (Islamic Republic of)&quot; = &quot;Iran&quot;,
+&quot;United Kingdom of Great Britain and Northern Ireland&quot; = &quot;United Kingdom&quot;,
+&quot;Türkiye&quot; = &quot;Turkey&quot;,
+&quot;Netherlands (Kingdom of the)&quot; = &quot;Netherlands&quot;,
+&quot;Democratic People&#39;s Republic of Korea&quot; = &quot;Republic of Korea&quot;,
+&quot;Syrian Arab Republic&quot; = &quot;United Arab Emirates&quot;
+)
+
+#Join world polygons with coffee data
+world_coffee &lt;- left_join(world, coffee_data, by = c(&quot;name_long&quot; = &quot;Area&quot;))
+
+summary(world_coffee$Value)</code></pre>
+<pre><code>##      Min.   1st Qu.    Median      Mean   3rd Qu.      Max.      NA&#39;s 
+##       1.2    1000.2   11880.0  158054.6   74845.8 3405267.0       108</code></pre>
+</div>
+<div id="visualization-coffee-production-map" class="section level1">
+<h1>Visualization: Coffee Production Map</h1>
+<p>Mapping provides a clear visual overview of where coffee is grown
+globally. The map below displays total coffee production (in tons) per
+country using a warm brown palette to represent the intensity of
+production — darker shades indicate higher production volumes.</p>
+<pre class="r"><code>tmap_mode(&quot;plot&quot;)  # static map mode
+
+coffee_map &lt;- tm_shape(world_coffee) +
+  tm_polygons(
+    col = &quot;Value&quot;,                  # column name for production in 2019
+    palette = &quot;YlOrBr&quot;,            # warm coffee-brown colors
+    style = &quot;jenks&quot;,               # smart class breaks
+    border.col = &quot;#967259&quot;,
+    colorNA = &quot;#fdf8ed&quot;,
+    title = &quot;Coffee Production (tons, 2023)&quot;
+  ) 
+  
+# Display the map
+coffee_map</code></pre>
+<p><img src="assignment-1_files/figure-html/unnamed-chunk-3-1.png" width="672" />
+# Interpretation From the map, it is clear that <strong>Brazil, Vietnam,
+and Colombia</strong> dominate global coffee production. Other
+high-producing countries include Indonesia and Ethiopia. Most production
+is concentrated in tropical regions between the Tropic of Cancer and
+Tropic of Capricorn — areas with suitable climates for coffee
+cultivation.</p>
+</div>
+<div id="top-5-coffee-producers" class="section level1">
+<h1>Top 5 Coffee Producers</h1>
+<p>I summarize total production by country and visualize the top five
+producers.</p>
+<pre class="r"><code>top5 &lt;- coffee_data %&gt;%
+group_by(Area) %&gt;%
+summarise(Total_Production = sum(Value, na.rm = TRUE)) %&gt;%
+arrange(desc(Total_Production)) %&gt;%
+mutate(Percent = Total_Production / sum(Total_Production) * 100) %&gt;%
+slice_head(n = 5)
+
+print(top5)</code></pre>
+<pre><code>## # A tibble: 5 × 3
+##   Area      Total_Production Percent
+##   &lt;chr&gt;                &lt;dbl&gt;   &lt;dbl&gt;
+## 1 Brazil            3405267    30.5 
+## 2 Vietnam           1956782.   17.5 
+## 3 Indonesia          760192.    6.80
+## 4 Colombia           680858.    6.09
+## 5 Ethiopia           559400     5.01</code></pre>
+<pre class="r"><code>ggplot(top5, aes(x = reorder(Area, -Percent), y = Percent, fill = Area)) +
+geom_col() +
+geom_text(aes(label = paste0(round(Percent, 1), &quot;%&quot;)),
+vjust = -0.3, size = 5) +
+labs(
+title = &quot;Top 5 Coffee Producing Countries&quot;,
+x = &quot;Country&quot;,
+y = &quot;Percent of Global Production&quot;
+) +
+theme_minimal() +
+theme(legend.position = &quot;none&quot;)</code></pre>
+<p><img src="assignment-1_files/figure-html/unnamed-chunk-4-1.png" width="672" /></p>
+</div>
+<div id="discussion" class="section level1">
+<h1>Discussion</h1>
+<p>The chart confirms that <strong>Brazil</strong> alone contributes a
+very large share of global coffee output — typically more than one-third
+of the world’s supply. <strong>Vietnam</strong> follows as the
+second-largest producer, specializing in <strong>Robusta</strong>
+coffee, while Brazil mainly grows <strong>Arabica</strong>. This uneven
+production distribution has implications for <strong>global trade
+stability and price volatility.</strong></p>
+</div>
+<div id="visualization-coffee-import-map" class="section level1">
+<h1>Visualization: Coffee Import Map</h1>
+<p>While production is concentrated in the tropics, coffee consumption
+and imports are highest in industrialized regions with cooler climates.
+The following map visualizes the volume of coffee imports by country,
+highlighting major importing economies.</p>
+<pre class="r"><code>import_data &lt;- read_csv(&quot;C:/Users/frem/Desktop/Coffee data/Import.csv&quot;)
+
+world_import &lt;- left_join(world, import_data, by = c(&quot;name_long&quot; = &quot;Area&quot;))
+
+tmap_mode(&quot;plot&quot;)
+
+import_map &lt;- tm_shape(world_import) +
+tm_polygons(
+col = &quot;Value&quot;,
+palette = &quot;YlOrBr&quot;,
+style = &quot;jenks&quot;,
+border.col = &quot;#967259&quot;,
+colorNA = &quot;#fdf8ed&quot;,
+title = &quot;Coffee Imports (tons, 2023)&quot;
+)
+
+import_map</code></pre>
+<p><img src="assignment-1_files/figure-html/unnamed-chunk-5-1.png" width="672" /></p>
+</div>
+<div id="interpretation" class="section level1">
+<h1>Interpretation</h1>
+<p>The highest import levels appear in Europe <strong>(Germany, Italy,
+and France)</strong>, <strong>the United States</strong>, and
+<strong>Japan</strong>. These countries have limited domestic production
+but high consumption, emphasizing their dependence on international
+supply chains.</p>
+</div>
+<div id="top-5-coffee-importers" class="section level1">
+<h1>Top 5 Coffee Importers</h1>
+<p>The following table and chart display the top five countries that
+import the most coffee (in tons).</p>
+<pre class="r"><code>top5_importers &lt;- import_data %&gt;%
+arrange(desc(Value)) %&gt;%
+slice_head(n = 5)
+
+ggplot(top5_importers, aes(x = reorder(Area, Value), y = Value)) +
+geom_col(fill = &quot;#6F4E37&quot;, width = 0.7) +
+coord_flip() +
+geom_text(aes(label = scales::comma(round(Value, 0))),
+hjust = -0.1, color = &quot;black&quot;, size = 4.5) +
+labs(
+title = &quot;Top 5 Coffee Importing Countries (2023)&quot;,
+x = NULL,
+y = &quot;Coffee Imports (tons)&quot;
+) +
+theme_minimal(base_size = 14) +
+theme(
+plot.title = element_text(face = &quot;bold&quot;, hjust = 0.5, size = 16),
+axis.text.y = element_text(size = 13, face = &quot;bold&quot;),
+panel.grid.major.y = element_blank()
+)</code></pre>
+<p><img src="assignment-1_files/figure-html/unnamed-chunk-6-1.png" width="672" /></p>
+</div>
+<div id="discussion-1" class="section level1">
+<h1>Discussion</h1>
+<p>The top five importers are <strong>United States, Germany, France,
+Italy, and Japan</strong>, which together account for a large portion of
+the global coffee trade. These results reflect strong cultural
+preferences for coffee consumption and the role of these nations as
+<strong>global roasting and distribution hubs</strong>.</p>
+</div>
+<div id="reflection" class="section level1">
+<h1>Reflection</h1>
+<p>This project improved my understanding of spatial data integration
+and visualization using R. <br>I practiced: <br>- Loading and inspecting
+real-world datasets. <br>- Resolving attribute mismatches to enable
+spatial joins. <br>- Using <code>tmap</code> for creating professional
+choropleth maps. <br> - Summarizing and visualizing trade data with
+<code>ggplot2</code>. <br>Through this process, I gained insight into
+how <strong>data preparation is often the most time-consuming but
+essential step</strong> in spatial analysis. <br>The visual patterns
+clearly show how <strong>coffee’s global supply chain connects tropical
+producers with consumers in temperate regions</strong>, illustrating
+both geographic interdependence and economic disparity within the coffee
+industry.</p>
+</div>
+
+
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+<script>
+$(document).ready(function ()  {
+
+    // temporarily add toc-ignore selector to headers for the consistency with Pandoc
+    $('.unlisted.unnumbered').addClass('toc-ignore')
+
+    // move toc-ignore selectors from section div to header
+    $('div.section.toc-ignore')
+        .removeClass('toc-ignore')
+        .children('h1,h2,h3,h4,h5').addClass('toc-ignore');
+
+    // establish options
+    var options = {
+      selectors: "h1,h2",
+      theme: "bootstrap3",
+      context: '.toc-content',
+      hashGenerator: function (text) {
+        return text.replace(/[.\\/?&!#<>]/g, '').replace(/\s/g, '_');
+      },
+      ignoreSelector: ".toc-ignore",
+      scrollTo: 0
+    };
+    options.showAndHide = true;
+    options.smoothScroll = true;
+
+    // tocify
+    var toc = $("#TOC").tocify(options).data("toc-tocify");
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
